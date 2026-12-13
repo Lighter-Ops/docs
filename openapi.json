@@ -3091,6 +3091,72 @@
         ]
       }
     },
+    "/api/v1/agents/{agent_id}/workflows/draft": {
+      "post": {
+        "tags": [
+          "intents & workflows"
+        ],
+        "summary": "Draft Workflow",
+        "description": "Draft a workflow with AI from a description (or change the given one). Nothing is saved: the editor shows\nthe draft for review. Uses this environment's LLM keys (or included AI).",
+        "operationId": "draft_workflow_api_v1_agents__agent_id__workflows_draft_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
     "/api/v1/agents/{agent_id}/workflows/{wf_id}": {
       "get": {
         "tags": [
@@ -4115,6 +4181,62 @@
               "type": "integer",
               "default": 30,
               "title": "Days"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workspace/resolutions.csv": {
+      "get": {
+        "tags": [
+          "inbox"
+        ],
+        "summary": "Resolutions Csv",
+        "description": "Every billable AI resolution in a month (YYYY-MM), to check the invoice line by line.",
+        "operationId": "resolutions_csv_api_v1_workspace_resolutions_csv_get",
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Month"
             }
           },
           {
@@ -5711,6 +5833,33 @@
         ],
         "title": "DocIn"
       },
+      "DraftIn": {
+        "properties": {
+          "request": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 10,
+            "title": "Request",
+            "description": "The process in plain language, or the change to make"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowPatch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The workflow being edited (to change it)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "title": "DraftIn"
+      },
       "EnvIn": {
         "properties": {
           "slug": {
@@ -5818,6 +5967,13 @@
             "type": "string",
             "title": "Name"
           },
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Title",
+            "description": "Shown to people, e.g. 'Cancel an order'. Empty = made from the name",
+            "default": ""
+          },
           "description": {
             "type": "string",
             "maxLength": 1000,
@@ -5883,6 +6039,18 @@
               }
             ],
             "title": "Name"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
           },
           "description": {
             "anyOf": [
