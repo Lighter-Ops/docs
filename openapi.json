@@ -4925,6 +4925,328 @@
           }
         ]
       }
+    },
+    "/api/v1/data/conversations": {
+      "get": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Find Conversations",
+        "description": "Conversations of one person, matched on the customer fields (newest first, up to 500).",
+        "operationId": "find_conversations_api_v1_data_conversations_get",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            }
+          },
+          {
+            "name": "phone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Phone"
+            }
+          },
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            }
+          },
+          {
+            "name": "conversation_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Conversation Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/export": {
+      "post": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Export Conversations",
+        "operationId": "export_conversations_api_v1_data_export_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selection"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ZIP with conversations.json and files",
+            "content": {
+              "application/zip": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/delete": {
+      "post": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Delete Conversations",
+        "description": "Permanently delete conversations with their messages, files, timeline, tickets and sent emails.",
+        "operationId": "delete_conversations_api_v1_data_delete_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__routers__data__DeleteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/retention": {
+      "get": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Get Retention",
+        "operationId": "get_retention_api_v1_data_retention_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Set Retention",
+        "operationId": "set_retention_api_v1_data_retention_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetentionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -5366,20 +5688,6 @@
           "text"
         ],
         "title": "CustomerMessageIn"
-      },
-      "DeleteIn": {
-        "properties": {
-          "confirm": {
-            "type": "string",
-            "title": "Confirm",
-            "description": "Must equal the environment's slug"
-          }
-        },
-        "type": "object",
-        "required": [
-          "confirm"
-        ],
-        "title": "DeleteIn"
       },
       "DocIn": {
         "properties": {
@@ -6289,6 +6597,26 @@
         "type": "object",
         "title": "RestoreIn"
       },
+      "RetentionIn": {
+        "properties": {
+          "days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3650.0,
+                "minimum": 30.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days",
+            "description": "Delete conversations not updated for this many days; null = keep"
+          }
+        },
+        "type": "object",
+        "title": "RetentionIn"
+      },
       "RoleIn": {
         "properties": {
           "name": {
@@ -6311,6 +6639,24 @@
           "permissions"
         ],
         "title": "RoleIn"
+      },
+      "Selection": {
+        "properties": {
+          "conversation_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Conversation Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "conversation_ids"
+        ],
+        "title": "Selection"
       },
       "StatusIn": {
         "properties": {
@@ -6744,6 +7090,30 @@
         "type": "object",
         "title": "WorkflowPatch"
       },
+      "app__routers__data__DeleteIn": {
+        "properties": {
+          "conversation_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Conversation Ids"
+          },
+          "confirm": {
+            "type": "string",
+            "title": "Confirm",
+            "description": "Must be \"DELETE\""
+          }
+        },
+        "type": "object",
+        "required": [
+          "conversation_ids",
+          "confirm"
+        ],
+        "title": "DeleteIn"
+      },
       "app__routers__inbox__StartIn": {
         "properties": {
           "customer_id": {
@@ -6776,6 +7146,20 @@
         },
         "type": "object",
         "title": "StartIn"
+      },
+      "app__routers__platform__DeleteIn": {
+        "properties": {
+          "confirm": {
+            "type": "string",
+            "title": "Confirm",
+            "description": "Must equal the environment's slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "confirm"
+        ],
+        "title": "DeleteIn"
       },
       "app__routers__public__StartIn": {
         "properties": {
