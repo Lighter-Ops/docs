@@ -21,6 +21,7 @@ Response:
 {
   "conversation_id": "cv_...", "message_id": 812, "status": "ai",
   "intent": "return_item", "workflow_active": true, "is_test": true,
+  "ai_notice": "You're chatting with an AI assistant.",
   "replies": [{"id": 813, "role": "ai", "text": "Sure! What's your order number?"}],
   "complete": true, "note": null
 }
@@ -28,6 +29,7 @@ Response:
 
 - Continue the conversation by sending `conversation_id`.
 - `status`: `ai` (the agent is handling it), `human` (handed over to a live agent), `closed`.
+- `ai_notice`: show this to your users so they know they're talking to an AI (see the widget guide, "AI disclosure").
 - `complete: false` means the reply isn't ready (or a live agent owns the conversation). Poll
   `GET /api/v1/conversations/{conversation_id}/messages?after={message_id}`.
 - **`test: true`**: the conversation is never routed to live agents, doesn't appear in the inbox, and is
