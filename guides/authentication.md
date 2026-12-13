@@ -3,6 +3,9 @@
 Send `Authorization: Bearer lo_sk_...` on every request. Keys are created under **Developers** in your
 environment and only work there.
 
+API keys are for servers, so two-factor authentication doesn't apply to them: it protects people signing in to the
+web app. Even when your environment requires 2FA for everyone, keys keep working; keep them as secret as passwords.
+
 - **Scopes.** A key has a set of permissions (scopes) and gets `403` for anything else. Main scopes:
 
   | Scope | Allows |
