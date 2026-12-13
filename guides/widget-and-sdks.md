@@ -8,6 +8,31 @@
 
 It supports live updates, file uploads, and voice calls when the agent has a voice.
 
+### Options
+
+Add these attributes to the script tag:
+
+| Attribute | What it does |
+|---|---|
+| `data-color` | Your brand colour as hex, for example `#e11d48`. Used for the button, your customers' messages and the send button. Text on it turns black or white automatically, whichever is easier to read. Default: near-black. |
+| `data-title` | The name in the chat header. Default: the agent's name. |
+| `data-customer-id`, `data-customer-email` | Link the conversation to a signed-in customer. |
+
+To preview a colour before you change your site, open
+`https://<environment>.<domain>/widget-demo.html?key=pk_...&color=%23e11d48&title=Help` (`%23` is `#`).
+
+The widget runs in its own shadow DOM, so your site's CSS doesn't change how it looks, and its CSS doesn't affect your site.
+On phones it opens full screen.
+
+### JavaScript
+
+```js
+LighterOps.open();                                   // open the chat
+LighterOps.close();
+LighterOps.identify({ customer_id: "c_123", customer_email: "jane@example.com" });  // before the first message
+LighterOps.call();                                   // open and start a voice call (agents with a voice)
+```
+
 **Apps:** use the chat SDKs at [github.com/Lighter-Ops/sdks](https://github.com/Lighter-Ops/sdks):
 TypeScript (React Native, Expo, web), Swift (iOS) and Kotlin (Android). They use the agent's public key
 (`pk_...`), which only allows chatting with that agent, so it's safe to ship in an app. Never put an API key
