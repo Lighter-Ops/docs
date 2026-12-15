@@ -16,10 +16,11 @@ Add these attributes to the script tag:
 |---|---|
 | `data-color` | Your brand colour as hex, for example `#e11d48`. Used for the button, your customers' messages and the send button. Text on it turns black or white automatically, whichever is easier to read. Default: near-black. |
 | `data-title` | The name in the chat header. Default: the agent's name. |
+| `data-icon` | The icon on the chat button. `mark` (default): the Lighter Ops mark, orange on the default colour and black or white on your `data-color`. `chat`: a plain speech bubble. Or the `https://` address of your own image (SVG or PNG, shown at 28 px as it is, so pick one that stands out on your colour). If your image can't be loaded, the speech bubble is shown. |
 | `data-customer-id`, `data-customer-email` | Link the conversation to a signed-in customer. |
 
-To preview a colour before you change your site, open
-`https://<environment>.<domain>/widget-demo.html?key=pk_...&color=%23e11d48&title=Help` (`%23` is `#`).
+To preview a colour or icon before you change your site, open
+`https://<environment>.<domain>/widget-demo.html?key=pk_...&color=%23e11d48&title=Help&icon=chat` (`%23` is `#`).
 
 The widget runs in its own shadow DOM, so your site's CSS doesn't change how it looks, and its CSS doesn't affect your site.
 On phones it opens full screen.
