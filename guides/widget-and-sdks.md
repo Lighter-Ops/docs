@@ -17,7 +17,8 @@ Add these attributes to the script tag:
 | `data-color` | Your brand colour as hex, for example `#e11d48`. Used for the button, your customers' messages and the send button. Text on it turns black or white automatically, whichever is easier to read. Default: near-black. |
 | `data-title` | The name in the chat header. Default: the agent's name. |
 | `data-icon` | The icon on the chat button. `mark` (default): the Lighter Ops mark, orange on the default colour and black or white on your `data-color`. `chat`: a plain speech bubble. Or the `https://` address of your own image (SVG or PNG, shown at 28 px as it is, so pick one that stands out on your colour). If your image can't be loaded, the speech bubble is shown. |
-| `data-customer-id`, `data-customer-email` | Link the conversation to a signed-in customer. |
+| `data-user-token` | A short-lived token your server signs for the logged-in customer. The conversation is marked verified. See [Verified identity](verified-identity.md). |
+| `data-customer-id`, `data-customer-email` | Link the conversation to a signed-in customer, unverified: the browser sends them, so don't rely on them for private data. |
 
 To preview a colour or icon before you change your site, open
 `https://<environment>.<domain>/widget-demo.html?key=pk_...&color=%23e11d48&title=Help&icon=chat` (`%23` is `#`).
@@ -30,7 +31,9 @@ On phones it opens full screen.
 ```js
 LighterOps.open();                                   // open the chat
 LighterOps.close();
-LighterOps.identify({ customer_id: "c_123", customer_email: "jane@example.com" });  // before the first message
+LighterOps.identify({ token });                      // verified identity, also during a conversation
+LighterOps.identify({ customer_id: "c_123", customer_email: "jane@example.com" });  // unverified, before the first message
+LighterOps.logout();                                 // the user signed out: forget the conversation
 LighterOps.call();                                   // open and start a voice call (agents with a voice)
 ```
 

@@ -14,6 +14,7 @@ Lighter Ops runs AI customer-support agents. Each company is an **environment** 
 - [MCP server for AI tools](guides/mcp.md): Claude Code, Cursor, Claude Desktop, your own agents
 - [Webhooks](guides/webhooks.md)
 - [Website widget and mobile SDKs](guides/widget-and-sdks.md)
+- [Verified identity](guides/verified-identity.md)
 
 Your own environment also serves an interactive reference at `https://<environment>.<domain>/api/v1/docs`.
 
