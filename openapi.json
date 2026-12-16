@@ -973,7 +973,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyIn"
+                "$ref": "#/components/schemas/app__routers__llm_keys__KeyIn"
               }
             }
           }
@@ -1038,7 +1038,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyPatch"
+                "$ref": "#/components/schemas/app__routers__llm_keys__KeyPatch"
               }
             }
           }
@@ -5417,6 +5417,342 @@
         ]
       }
     },
+    "/api/v1/identity": {
+      "get": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Get Identity",
+        "description": "Identity keys and claim mapping. `settings.audience` is the `aud` value tokens must carry.",
+        "operationId": "get_identity_api_v1_identity_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/keys": {
+      "post": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Add Key",
+        "description": "Add a PEM public key (RS256: RSA 2048+ bits; ES256: EC P-256). Never paste the private key.",
+        "operationId": "add_key_api_v1_identity_keys_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__routers__identity_keys__KeyIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/keys/{key_id}": {
+      "patch": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Update Key",
+        "operationId": "update_key_api_v1_identity_keys__key_id__patch",
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__routers__identity_keys__KeyPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Delete Key",
+        "operationId": "delete_key_api_v1_identity_keys__key_id__delete",
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/settings": {
+      "put": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Update Settings",
+        "description": "Optional `iss` check and which claims fill the customer fields. Empty claim = the default.",
+        "operationId": "update_settings_api_v1_identity_settings_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/identity/test": {
+      "post": {
+        "tags": [
+          "developer"
+        ],
+        "summary": "Test Token",
+        "description": "Check a token without starting a conversation. Shows what a conversation would get, or why it's rejected.\nThe token is not stored or logged.",
+        "operationId": "test_token_api_v1_identity_test_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
     "/api/v1/data/conversations": {
       "get": {
         "tags": [
@@ -5738,6 +6074,121 @@
           }
         ]
       }
+    },
+    "/api/v1/provenance/keys": {
+      "get": {
+        "tags": [
+          "provenance"
+        ],
+        "summary": "Keys",
+        "description": "Public keys that sign provenance records and detection results (Ed25519, raw, base64url).",
+        "operationId": "keys_api_v1_provenance_keys_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/provenance/verify": {
+      "post": {
+        "tags": [
+          "provenance"
+        ],
+        "summary": "Verify",
+        "description": "Was this text written by a Lighter Ops AI agent? Checks the signed record if given, else our log of AI\nmessages (exact text, ignoring spacing). Returns a signed result you can keep.",
+        "operationId": "verify_api_v1_provenance_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/provenance/verify-audio": {
+      "post": {
+        "tags": [
+          "provenance"
+        ],
+        "summary": "Verify Audio",
+        "description": "Was this MP3 spoken by a Lighter Ops AI agent? Checks the signed record in its ID3 tag, else our log of AI\nspeech (the same audio, tags ignored). Kept in memory only; returns a signed result.",
+        "operationId": "verify_audio_api_v1_provenance_verify_audio_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_audio_api_v1_provenance_verify_audio_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -5800,6 +6251,11 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Voice"
+          },
+          "require_verified_identity": {
+            "type": "boolean",
+            "title": "Require Verified Identity",
+            "default": false
           }
         },
         "type": "object",
@@ -5942,6 +6398,17 @@
               }
             ],
             "title": "Ai Notice"
+          },
+          "require_verified_identity": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Require Verified Identity"
           }
         },
         "type": "object",
@@ -6074,6 +6541,21 @@
           "file"
         ],
         "title": "Body_upload_file_api_v1_conversations__conv_id__files_post"
+      },
+      "Body_verify_audio_api_v1_provenance_verify_audio_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_verify_audio_api_v1_provenance_verify_audio_post"
       },
       "Body_voice_message_api_v1_public_conversations__conv_id__voice_post": {
         "properties": {
@@ -6365,6 +6847,20 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "IdentityIn": {
+        "properties": {
+          "user_token": {
+            "type": "string",
+            "maxLength": 8192,
+            "title": "User Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_token"
+        ],
+        "title": "IdentityIn"
+      },
       "IntentIn": {
         "properties": {
           "name": {
@@ -6536,192 +7032,6 @@
         },
         "type": "object",
         "title": "IntentPatch"
-      },
-      "KeyIn": {
-        "properties": {
-          "label": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Label"
-          },
-          "provider": {
-            "type": "string",
-            "title": "Provider"
-          },
-          "model": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 1,
-            "title": "Model"
-          },
-          "api_key": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 8,
-            "title": "Api Key"
-          },
-          "priority": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 1.0,
-            "title": "Priority",
-            "default": 1
-          },
-          "enabled": {
-            "type": "boolean",
-            "title": "Enabled",
-            "default": true
-          },
-          "price_input": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Input",
-            "description": "USD per 1M input tokens"
-          },
-          "price_output": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Output",
-            "description": "USD per 1M output tokens"
-          },
-          "price_cache_read": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Cache Read",
-            "description": "USD per 1M cached input tokens"
-          }
-        },
-        "type": "object",
-        "required": [
-          "label",
-          "provider",
-          "model",
-          "api_key"
-        ],
-        "title": "KeyIn"
-      },
-      "KeyPatch": {
-        "properties": {
-          "label": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Label"
-          },
-          "model": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Model"
-          },
-          "api_key": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 500,
-                "minLength": 8
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Api Key"
-          },
-          "priority": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "maximum": 100.0,
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Priority"
-          },
-          "enabled": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Enabled"
-          },
-          "price_input": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Input"
-          },
-          "price_output": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Output"
-          },
-          "price_cache_read": {
-            "anyOf": [
-              {
-                "type": "number",
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Cache Read"
-          }
-        },
-        "type": "object",
-        "title": "KeyPatch"
       },
       "LiveAgentPatch": {
         "properties": {
@@ -7286,6 +7596,39 @@
         ],
         "title": "Selection"
       },
+      "SettingsIn": {
+        "properties": {
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "claims": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Claims"
+          },
+          "metadata_claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Metadata Claims"
+          }
+        },
+        "type": "object",
+        "title": "SettingsIn"
+      },
       "StatusIn": {
         "properties": {
           "status": {
@@ -7303,6 +7646,20 @@
           "status"
         ],
         "title": "StatusIn"
+      },
+      "TestIn": {
+        "properties": {
+          "user_token": {
+            "type": "string",
+            "maxLength": 8192,
+            "title": "User Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_token"
+        ],
+        "title": "TestIn"
       },
       "TicketPatch": {
         "properties": {
@@ -7499,6 +7856,36 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerifyIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provenance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "VerifyIn"
       },
       "VoiceKeyIn": {
         "properties": {
@@ -7803,6 +8190,75 @@
         ],
         "title": "DeleteIn"
       },
+      "app__routers__identity_keys__KeyIn": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm",
+            "default": "RS256"
+          },
+          "public_key_pem": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 50,
+            "title": "Public Key Pem"
+          },
+          "kid": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "public_key_pem"
+        ],
+        "title": "KeyIn"
+      },
+      "app__routers__identity_keys__KeyPatch": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          }
+        },
+        "type": "object",
+        "title": "KeyPatch"
+      },
       "app__routers__inbox__StartIn": {
         "properties": {
           "customer_id": {
@@ -7835,6 +8291,192 @@
         },
         "type": "object",
         "title": "StartIn"
+      },
+      "app__routers__llm_keys__KeyIn": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Model"
+          },
+          "api_key": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 8,
+            "title": "Api Key"
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Priority",
+            "default": 1
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "price_input": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Input",
+            "description": "USD per 1M input tokens"
+          },
+          "price_output": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Output",
+            "description": "USD per 1M output tokens"
+          },
+          "price_cache_read": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Cache Read",
+            "description": "USD per 1M cached input tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "provider",
+          "model",
+          "api_key"
+        ],
+        "title": "KeyIn"
+      },
+      "app__routers__llm_keys__KeyPatch": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "api_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 8
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "price_input": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Input"
+          },
+          "price_output": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Output"
+          },
+          "price_cache_read": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Cache Read"
+          }
+        },
+        "type": "object",
+        "title": "KeyPatch"
       },
       "app__routers__platform__DeleteIn": {
         "properties": {
@@ -7938,6 +8580,18 @@
               }
             ],
             "title": "Customer Email"
+          },
+          "user_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8192
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Token"
           },
           "metadata": {
             "additionalProperties": true,
