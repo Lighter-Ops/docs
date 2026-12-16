@@ -15,6 +15,7 @@ Lighter Ops runs AI customer-support agents. Each company is an **environment** 
 - [Webhooks](guides/webhooks.md)
 - [Website widget and mobile SDKs](guides/widget-and-sdks.md)
 - [Verified identity](guides/verified-identity.md)
+- [Languages](guides/languages.md)
 
 Your own environment also serves an interactive reference at `https://<environment>.<domain>/api/v1/docs`.
 

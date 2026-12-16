@@ -6256,6 +6256,11 @@
             "type": "boolean",
             "title": "Require Verified Identity",
             "default": false
+          },
+          "languages": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Languages"
           }
         },
         "type": "object",
@@ -6409,6 +6414,18 @@
               }
             ],
             "title": "Require Verified Identity"
+          },
+          "languages": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Languages"
           }
         },
         "type": "object",
@@ -8592,6 +8609,18 @@
               }
             ],
             "title": "User Token"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 35
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
           },
           "metadata": {
             "additionalProperties": true,
